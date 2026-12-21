@@ -58,8 +58,11 @@ async function runBash(input: Record<string, unknown>) {
 
     const result = await waitForChildProcess(child)
     return `The shell exited with code ${result.exitCode}, with stdout ${result.stdout}, with stderr ${result.stderr}`
-  } catch (e) {
-    throw e
+  } catch (err) {
+    if (err instanceof z.ZodError) {
+      throw new Error(z.prettifyError(err))
+    }
+    throw err
   }
 }
 
