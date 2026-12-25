@@ -39,7 +39,7 @@ const runBashTool = {
       },
       timeout: {
         type: "number",
-        description: "Timeout in seconds (optional, no default timeout)"
+        description: "Timeout in seconds (optional, default and maximum 1200)"
       }
     },
     required: ["command"] as const
@@ -54,7 +54,7 @@ async function runBash(input: Record<string, unknown>) {
 
   try {
     const { command, timeout } = BashInputSchema.parse(input)
-    const validatedTimeout = resolveTimeoutMs(timeout)
+    const validatedTimeout = resolveTimeoutMs(timeout) ?? MAX_TIMEOUT_MS
     const child = spawn(command, {
       cwd: workDir,
       shell: true,
