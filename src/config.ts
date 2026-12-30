@@ -125,6 +125,20 @@ function scanSkills(dir: string) {
   return skillsMap
 }
 
+function resolveToCwd(filePath: string, baseDir: string = workDir): string {
+  const resolvedPath = path.resolve(baseDir, filePath)
+  if (isInside(resolvedPath, baseDir)) {
+    return resolvedPath
+  } else {
+    throw new Error(`Path escapes workspace: ${filePath}`)
+  }
+}
+
+// fix shit newline for windows and old macos
+function normalizeToLF(text: string): string {
+  return text.replace(/\r\n/g, "\n").replace(/\r/g, "\n")
+}
+
 function checkFilePath(filePath: string, dirPath: string) {
   // Only filePath inside dirPath
   try {
@@ -197,5 +211,7 @@ export {
   loadSkills,
   checkFilePath,
   parseFrontmatter,
+  resolveToCwd,
+  normalizeToLF,
   maxReactiveRetries
 }

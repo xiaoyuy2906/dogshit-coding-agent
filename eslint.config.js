@@ -36,16 +36,25 @@ export default defineConfig([
       "no-empty": "warn",
       "prefer-const": "warn",
       "preserve-caught-error": "warn",
-      "@typescript-eslint/no-unused-vars": ["warn", {
-        caughtErrors: "none",
-        argsIgnorePattern: "^_",
-        varsIgnorePattern: "^_"
-      }]
+      "@typescript-eslint/no-unused-vars": [
+        "warn",
+        {
+          caughtErrors: "none",
+          argsIgnorePattern: "^_",
+          varsIgnorePattern: "^_"
+        }
+      ]
     }
   },
 
   // JSON (tsconfig has comments, so it goes to JSONC)
-  { files: ["**/*.json"], ignores: ["tsconfig.json"], plugins: { json }, language: "json/json", extends: ["json/recommended"] },
+  {
+    files: ["**/*.json"],
+    ignores: ["tsconfig.json"],
+    plugins: { json },
+    language: "json/json",
+    extends: ["json/recommended"]
+  },
   { files: ["**/*.jsonc", "tsconfig.json"], plugins: { json }, language: "json/jsonc", extends: ["json/recommended"] },
 
   { files: ["**/*.md"], plugins: { markdown }, language: "markdown/gfm", extends: ["markdown/recommended"] }

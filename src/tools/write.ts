@@ -1,16 +1,14 @@
-
 import Anthropic from "@anthropic-ai/sdk"
 import * as z from "zod"
 import { writeFile, mkdir } from "node:fs/promises"
 import path from "node:path"
-import { workDir } from "../config.js"
+import { resolveToCwd } from "../config.js"
 import type { AgentTool } from "../types.js"
 
 const WriteInputSchema = z.object({
   path: z.string(),
-  content: z.string(),
+  content: z.string()
 })
-
 
 const writeFileTool = {
   name: "writeFile" as const,
@@ -31,19 +29,10 @@ const writeFileTool = {
   }
 } satisfies Anthropic.Tool
 
-function checkPath(p: string): string {
-  const resolvedPath = path.resolve(workDir, p)
-  if (resolvedPath.startsWith(workDir + path.sep)) {
-    return p
-  } else {
-    throw new Error(`Path escapes workspace: ${p}`)
-  }
-}
-
 async function runWrite(input: Record<string, unknown>) {
   try {
     const { path: inputPath, content } = WriteInputSchema.parse(input)
-    const filePath = checkPath(inputPath)
+    const filePath = resolveToCwd(inputPath)
     await mkdir(path.dirname(filePath), { recursive: true })
     await writeFile(filePath, content)
     return `Wrote ${content.length} bytes to ${filePath}`
